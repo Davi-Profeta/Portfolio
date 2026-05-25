@@ -1,0 +1,448 @@
+/* ==========================================
+   1. RESET & CONFIGURAÇÕES GERAIS
+   ========================================== */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080c0d;
+    --surface: #0d1517;
+    --border: #1a2c30;
+    --cyan: #00dffc;
+    --cyan-dim: #007a8a;
+    --white: #e8f4f6;
+    --muted: #4a6870;
+    --accent: #00ff9d;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--white);
+    font-family: sans-serif; /* Fallback padrão caso queira definir depois */
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ==========================================
+   2. CABEÇALHO & NAVEGAÇÃO
+   ========================================== */
+nav {
+    position: relative;
+    height: 15vh;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 100;
+    padding: 0 1rem;
+}
+
+#logop {
+    height: 9vh;
+    transition: transform 0.7s ease;
+}
+
+#logop:hover {
+    transform: scale(1.2);
+}
+
+table {
+    border-collapse: collapse;
+}
+
+th {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    font-size: 1.3rem;
+    transition: transform 0.7s ease;
+}
+
+a {
+    text-decoration: none;
+    color: #00dffc;
+}
+
+th:hover {
+    transform: scale(1.1);
+}
+
+/* ==========================================
+   3. SEÇÃO HERO (EU)
+   ========================================== */
+section {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem;
+    position: relative;
+    gap: 2rem;
+}
+
+.titulo {
+    color: #00dffc;
+    max-width: 55vw;
+    z-index: 1;
+}
+
+#nome {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    margin-bottom: 1rem;
+}
+
+#para {
+    padding-top: 1rem;
+    color: var(--white);
+    text-align: justify;
+    line-height: 1.6;
+}
+
+/* Foto */
+.hero-photo {
+    position: relative;
+    right: 0;
+    animation: fadeUp 1.2s 0.2s ease both;
+    z-index: 1;
+}
+
+.photo-frame {
+    position: relative;
+    width: 280px;
+    height: 350px;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    filter: grayscale(30%) contrast(1.1);
+    display: block;
+}
+
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+}
+
+.photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border: 1px solid var(--cyan-dim);
+    z-index: -1;
+}
+
+.photo-frame::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 100%;
+    height: 100%;
+    background: var(--cyan);
+    opacity: 0.06;
+    z-index: -2;
+}
+
+.photo-badge {
+    position: absolute;
+    bottom: -16px;
+    left: -16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.8rem 1.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+}
+
+/* ==========================================
+   4. SEÇÃO SKILLS
+   ========================================== */
+.skills {
+    position: relative;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.6);
+    min-height: auto;
+    border: solid #007a8a 2px;
+    margin: 2rem 1rem;
+    padding-bottom: 2rem;
+}
+
+.tit-2 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 3px #007a8a solid;
+    max-width: 17rem;
+    margin: 1.5rem;
+    padding-bottom: 0.5rem;
+}
+
+h2 {
+    font-size: 2.2rem;
+}
+
+i {
+    font-size: 2.5rem;
+}
+
+.cards {
+    margin: 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: var(--surface);
+    border: solid rgba(255, 255, 255, 0.2) 1px;
+    min-height: 380px;
+    width: 280px;
+    box-shadow: 5px 5px 15px rgba(0, 122, 138, 0.3);
+    transition: all 0.5s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--cyan);
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+}
+
+.title-card {
+    font-size: 1.3rem;
+    color: #00dffc;
+}
+
+.title i {
+    font-size: 2rem;
+    padding-right: 0.8rem;
+    color: #007a8a;
+}
+
+.card-body {
+    font-size: 0.95rem;
+    text-align: justify;
+    margin: 0 1rem 1rem 1rem;
+    line-height: 1.5;
+}
+
+.exp {
+    display: inline-block;
+    padding: .3rem 1.2rem;
+    margin-left: 1rem;
+    align-self: flex-start;
+    border: 2px solid #00e5ff;
+    border-radius: 20px;
+    background-color: rgba(0, 229, 255, 0.08);
+    color: #fff;
+    font-size: 0.85rem;
+    box-shadow: 0 0 10px #00e5ff55;
+}
+
+/* ==========================================
+   5. SEÇÃO PROJETOS
+   ========================================== */
+.projetos {
+    min-height: auto;
+    padding-bottom: 4rem;
+}
+
+.title-pj {
+    color: #fff;
+    padding: 2rem 2rem 1rem 2rem;
+}
+
+#pj-title {
+    font-size: 3rem;
+}
+
+.card-pj {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 1rem;
+    gap: 1.5rem;
+}
+
+.card-ds {
+    cursor: pointer;
+    background-color: var(--surface);
+    border: 1.5px solid #1c2326;
+    min-height: 420px;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-ds:hover {
+    border-color: #1572B6;
+    transform: translateY(-5px);
+    box-shadow: 0 0 18px #00e5ff44;
+}
+
+.card-title {
+    color: white;
+    padding: 1.5rem 1.5rem 0 1.5rem;
+    font-size: 1.3rem;
+}
+
+.card-des {
+    color: #cedee2;
+    text-align: justify;
+    padding: 1rem 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+.project-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.project-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    color: white;
+}
+
+.tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    border: 1.5px solid var(--accent);
+    padding: 0.2rem 0.5rem;
+    background-color: #007a8a;
+}
+
+#html-tag { background-color: #E34F26; color: #080c0d; border: none; }
+#css-tag { background-color: #1572B6; color: #080c0d; border: none; }
+#js-tag { background-color: #F7DF1E; color: #080c0d; border: none; }
+
+
+/* ==========================================
+   6. INTERFACES RESPONSIVAS (MEDIA QUERIES)
+   ========================================== */
+
+/* TABLETS E TELAS MÉDIAS */
+@media (max-width: 992px) {
+    section {
+        flex-direction: column-reverse; /* Foto fica em cima do texto no mobile/tablet */
+        justify-content: center;
+        text-align: center;
+        padding-top: 4rem;
+    }
+
+    .titulo {
+        max-width: 100%;
+        margin-left: 0;
+    }
+
+    #nome {
+        max-width: 100%;
+    }
+
+    #para {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .hero-photo {
+        right: 0;
+        margin-bottom: 2rem;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        height: auto;
+        padding: 1.5rem 0;
+        gap: 1rem;
+    }
+
+    #logop {
+        height: 7vh;
+    }
+
+    th {
+        padding: 0 0.7rem;
+        font-size: 1.1rem;
+    }
+
+    .photo-frame {
+        width: 240px;
+        height: 300px;
+    }
+
+    .card, .card-ds {
+        width: 100%; /* Em telas muito pequenas os cards ocupam a largura total disponível */
+        max-width: 340px;
+    }
+    
+    #pj-title {
+        font-size: 2.2rem;
+    }
+}
+
+/* Animação que estava faltando no seu CSS original */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
